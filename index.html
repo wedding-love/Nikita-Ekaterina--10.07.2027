@@ -124,7 +124,7 @@
   .hero {
     min-height: 100vh;
     min-height: 100dvh;
-    background: url('Лебединое сердце в изумрудной дымке.png') center center / cover no-repeat;
+    background: url('лебедь.png') center center / cover no-repeat;
     background-color: #d6c4a8;
     display: flex;
     flex-direction: column;
@@ -581,19 +581,21 @@
     max-width: 720px;
   }
 
+  .dresscode-text + .dresscode-text { margin-top: -8px; }
+
   .palette {
     display: flex;
     justify-content: center;
     align-items: center;
     gap: clamp(8px, 1.4vw, 16px);
-    padding: clamp(10px, 1.5vw, 20px) 0;
+    padding: clamp(14px, 2vw, 26px) 0;
     width: 100%;
     flex-wrap: nowrap;
   }
 
   .palette-stripe {
-    width: clamp(22px, 3.6vw, 48px);
-    height: clamp(70px, 11vw, 140px);
+    width: clamp(28px, 5vw, 62px);
+    height: clamp(92px, 15vw, 190px);
     background: var(--c);
     border-radius: 999px;
     flex: 0 0 auto;
@@ -628,32 +630,36 @@
     max-width: 700px;
   }
 
-  .show-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 16px 46px;
-    border: 1.5px solid var(--black);
-    border-radius: 999px;
-    font-family: 'Montserrat', sans-serif;
-    font-weight: 400;
-    font-size: clamp(11px, 1.5vw, 13px);
-    letter-spacing: .28em;
-    text-transform: uppercase;
-    color: var(--black);
-    background: transparent;
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-    transition: background .4s ease, color .4s ease, transform .35s cubic-bezier(.22, 1, .36, 1), box-shadow .4s ease;
+  .wishes-list {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(22px, 2.8vw, 34px);
+    max-width: 700px;
+    width: 100%;
   }
 
-  .show-btn:hover,
-  .show-btn:focus-visible,
-  .show-btn:active {
-    background: var(--black);
-    color: #fff;
-    box-shadow: 0 12px 28px rgba(0, 0, 0, .22);
-    transform: translateY(-2px);
+  .wish-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .wish-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 500;
+    font-size: clamp(12px, 1.4vw, 13px);
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--black);
+  }
+
+  .wish-item p {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    font-size: clamp(14px, 1.9vw, 17px);
+    line-height: 1.9;
+    letter-spacing: .02em;
+    color: var(--black);
   }
 
   /* ============ БЛОК 7 — АНКЕТА ГОСТЯ ============ */
@@ -875,19 +881,19 @@
     flex-direction: row;
     justify-content: center;
     align-items: stretch;
-    gap: clamp(14px, 2.2vw, 24px);
-    width: min(92vw, 460px);
+    gap: clamp(12px, 2vw, 22px);
+    width: min(94vw, 520px);
   }
 
   .contact-item {
     flex: 1 1 0;
-    aspect-ratio: 1 / 1;
+    min-width: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: clamp(10px, 1.4vw, 14px);
-    padding: clamp(14px, 2vw, 22px);
+    gap: clamp(6px, 1vw, 10px);
+    padding: clamp(18px, 2.4vw, 28px) clamp(10px, 1.4vw, 20px);
     border: 1px solid rgba(255, 255, 255, .35);
     border-radius: 14px;
     text-decoration: none;
@@ -909,13 +915,14 @@
   }
 
   .contact-icon {
-    width: clamp(34px, 5vw, 44px);
-    height: clamp(34px, 5vw, 44px);
+    width: clamp(32px, 4.4vw, 42px);
+    height: clamp(32px, 4.4vw, 42px);
     flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
     color: #ffffff;
+    margin-bottom: 4px;
   }
 
   .contact-icon svg { width: 100%; height: 100%; display: block; }
@@ -926,17 +933,36 @@
     line-height: 1.2;
     letter-spacing: .04em;
     text-transform: uppercase;
+    white-space: nowrap;
   }
 
-  .contact-role {
+  .contact-tg {
+    display: block;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 400;
+    font-size: clamp(11px, 1.3vw, 13px);
+    color: rgba(255, 255, 255, .85);
+    letter-spacing: .03em;
+    white-space: nowrap;
+  }
+
+  .contact-phone {
     display: block;
     font-family: 'Montserrat', sans-serif;
     font-weight: 300;
-    font-size: clamp(10px, 1.3vw, 12px);
-    color: rgba(255, 255, 255, .6);
-    margin-top: 6px;
-    letter-spacing: .06em;
-    text-transform: none;
+    font-size: clamp(11px, 1.3vw, 13px);
+    color: rgba(255, 255, 255, .65);
+    letter-spacing: .03em;
+    white-space: nowrap;
+  }
+
+  /* На очень узких экранах карточки встают в столбик */
+  @media (max-width: 380px) {
+    .contacts-list {
+      flex-direction: column;
+      width: min(90vw, 340px);
+    }
+    .contact-item { flex: none; }
   }
 
   /* ============ БЛОК 9 — ФИНАЛЬНЫЙ ============ */
@@ -974,110 +1000,6 @@
     filter: drop-shadow(0 20px 44px rgba(0, 0, 0, .5));
   }
 
-  /* ============ МОДАЛЬНОЕ ОКНО ============ */
-  .modal {
-    position: fixed;
-    inset: 0;
-    z-index: 200;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity .45s ease, visibility .45s ease;
-  }
-
-  .modal.open { opacity: 1; visibility: visible; }
-
-  .modal-backdrop {
-    position: absolute;
-    inset: 0;
-    background: rgba(0, 0, 0, .55);
-    -webkit-backdrop-filter: blur(4px);
-    backdrop-filter: blur(4px);
-  }
-
-  .modal-card {
-    position: relative;
-    z-index: 1;
-    background: #fff;
-    width: 100%;
-    max-width: 560px;
-    max-height: 85vh;
-    overflow-y: auto;
-    padding: clamp(36px, 5vw, 56px) clamp(28px, 4vw, 48px);
-    border-radius: 6px;
-    box-shadow: 0 30px 80px rgba(0, 0, 0, .4);
-    transform: scale(.92) translateY(24px);
-    transition: transform .5s cubic-bezier(.22, 1, .36, 1);
-    text-align: left;
-    color: var(--black);
-  }
-
-  .modal.open .modal-card { transform: scale(1) translateY(0); }
-
-  .modal-close {
-    position: absolute;
-    top: 14px;
-    right: 14px;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    border: 1px solid var(--black);
-    background: #fff;
-    color: var(--black);
-    font-size: 22px;
-    line-height: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-    transition: background .3s ease, color .3s ease, transform .3s ease;
-  }
-
-  .modal-close:hover,
-  .modal-close:focus-visible {
-    background: var(--black);
-    color: #fff;
-    transform: rotate(90deg);
-  }
-
-  .modal-title {
-    font-family: 'Lighthaus', serif;
-    font-weight: 400;
-    font-size: clamp(26px, 4vw, 42px);
-    letter-spacing: .05em;
-    text-transform: uppercase;
-    line-height: 1.2;
-    color: var(--black);
-    margin-bottom: clamp(20px, 3vw, 32px);
-    text-align: center;
-  }
-
-  .modal-body p {
-    font-family: 'Montserrat', sans-serif;
-    font-weight: 300;
-    font-size: clamp(13px, 1.7vw, 15px);
-    line-height: 1.9;
-    letter-spacing: .02em;
-    color: var(--black);
-    margin-bottom: clamp(16px, 2.2vw, 22px);
-  }
-
-  .modal-body p:last-child { margin-bottom: 0; }
-
-  .modal-body strong {
-    display: block;
-    font-family: 'Montserrat', sans-serif;
-    font-weight: 500;
-    font-size: clamp(12px, 1.4vw, 13px);
-    letter-spacing: .18em;
-    text-transform: uppercase;
-    margin-bottom: 8px;
-  }
-
   /* ============ ЗАСТАВКА — IRIS REVEAL ============ */
   .intro {
     position: fixed;
@@ -1098,7 +1020,7 @@
   .intro-bg {
     position: absolute;
     inset: 0;
-    background: url('Оливково-зелёная текстура штукатурки.png') center center / cover no-repeat;
+    background: url('главная.png') center center / cover no-repeat;
     transition: transform 3.2s cubic-bezier(0.65, 0, 0.35, 1);
     will-change: transform;
   }
@@ -1195,7 +1117,7 @@
     .intro, .intro-bg, .center, .envelope, .hint, .names, .date, .scroll-hint,
     .anim-fade-up, .anim-fade-left, .anim-fade-right, .anim-scale,
     .event, .event-card, .event::before, .event::after,
-    .palette-stripe, .map-btn, .show-btn, .submit-btn, .modal, .modal-card {
+    .palette-stripe, .map-btn, .submit-btn {
       transition-duration: .01ms !important;
       transition-delay: 0s !important;
       animation: none;
@@ -1250,7 +1172,7 @@
 
       <div class="venue-content">
         <div class="venue-photo">
-          <img src="Свадебный дворец в золотой раме-Photoroom.png" alt="Место проведения">
+          <img src="фото дворец.png" alt="Место проведения">
         </div>
 
         <div class="venue-info">
@@ -1309,11 +1231,16 @@
       <h2 class="title section-title">Дресс-код</h2>
 
       <p class="dresscode-text">
-        Элегантный праздничный стиль (cocktail attire).<br>
-        Цветовая палитра: оливковый, шалфейный, шоколадный, кофейный,
-        бежевый и кремовый.<br><br>
-        Будем рады, если вы поддержите концепцию нашей свадьбы
-        и выберете наряды в нежных природных оттенках.
+        Нам будет особенно приятно, если ваш образ поддержит настроение
+        нашего дня — тёплое, природное и немного торжественное.
+        Элегантный праздничный стиль (cocktail attire) подчеркнёт
+        атмосферу праздника и станет частью общей картины этого вечера.
+      </p>
+
+      <p class="dresscode-text">
+        Будем рады, если вы поддержите палитру нашего торжества
+        и выберете наряды в нежных природных оттенках: оливковом,
+        шалфейном, шоколадном, кофейном, бежевом и кремовом.
       </p>
 
       <div class="palette">
@@ -1338,9 +1265,24 @@
         цветам или бутылочке вина.
       </p>
 
-      <button class="show-btn" id="openWishesBtn" type="button">
-        Показать
-      </button>
+      <div class="wishes-list">
+        <div class="wish-item">
+          <span class="wish-title">Цветы</span>
+          <p>
+            Вместо традиционных букетов мы будем очень благодарны
+            за цветы в горшочках или небольшие композиции в горшках —
+            так они будут радовать нас дома гораздо дольше.
+          </p>
+        </div>
+
+        <div class="wish-item">
+          <span class="wish-title">Фотографии</span>
+          <p>
+            Пожалуйста, делитесь с нами вашими кадрами этого дня —
+            они станут частью нашей общей истории.
+          </p>
+        </div>
+      </div>
     </div>
 
     <!-- ===== БЛОК 7 — АНКЕТА ГОСТЯ ===== -->
@@ -1441,10 +1383,9 @@
               <path fill="currentColor" d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
             </svg>
           </span>
-          <span class="contact-name">
-            Екатерина
-            <span class="contact-role">@porkatee · +48 608 216 562</span>
-          </span>
+          <span class="contact-name">Екатерина</span>
+          <span class="contact-tg">@porkatee</span>
+          <span class="contact-phone">+48 608 216 562</span>
         </a>
 
         <a class="contact-item"
@@ -1456,10 +1397,9 @@
               <path fill="currentColor" d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
             </svg>
           </span>
-          <span class="contact-name">
-            Никита
-            <span class="contact-role">@MiKi_De7 · +375 29 8008 149</span>
-          </span>
+          <span class="contact-name">Никита</span>
+          <span class="contact-tg">@MiKi_De7</span>
+          <span class="contact-phone">+375 29 8008 149</span>
         </a>
       </div>
     </div>
@@ -1475,37 +1415,6 @@
 
   </section>
 
-  <!-- ===== МОДАЛЬНОЕ ОКНО «Пожелания» ===== -->
-  <div class="modal" id="wishesModal" aria-hidden="true">
-    <div class="modal-backdrop" data-close></div>
-    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="wishesModalTitle">
-      <button class="modal-close" type="button" data-close aria-label="Закрыть">×</button>
-      <h3 class="modal-title" id="wishesModalTitle">Пожелания</h3>
-
-      <div class="modal-body">
-        <p>
-          <strong>Подарки</strong>
-          Самый главный подарок для нас — разделить этот день с вами.
-          А если захотите сделать нам приятное, будем рады конверту,
-          цветам или бутылочке вина.
-        </p>
-
-        <p>
-          <strong>Цветы</strong>
-          Вместо традиционных букетов мы будем очень благодарны
-          за цветы в горшочках или небольшие композиции в горшках —
-          так они будут радовать нас дома гораздо дольше.
-        </p>
-
-        <p>
-          <strong>Фотографии</strong>
-          Пожалуйста, делитесь с нами вашими кадрами этого дня —
-          они станут частью нашей общей истории.
-        </p>
-      </div>
-    </div>
-  </div>
-
   <!-- ===== ЗАСТАВКА ===== -->
   <div class="intro" id="intro">
     <div class="intro-bg"></div>
@@ -1513,7 +1422,7 @@
     <div class="center">
       <div class="center-inner" id="centerInner">
         <div class="envelope-wrap">
-          <img class="envelope" src="Роскошный конверт с золотой печатью.png" alt="Конверт">
+          <img class="envelope" src="печать.png" alt="Конверт">
           <button class="open-btn" id="openBtn" aria-label="Открыть приглашение"></button>
         </div>
         <p class="hint">Нажмите, чтобы открыть приглашение</p>
@@ -1558,8 +1467,9 @@
     '.venue-photo',
     '.venue-info',
     '.dresscode-text',
+    '.palette',
     '.wishes-text',
-    '.show-btn',
+    '.wish-item',
     '.form-group',
     '.submit-btn',
     '.contact-item',
@@ -1570,7 +1480,7 @@
   const animEls = document.querySelectorAll(ANIM_SELECTORS.join(','));
 
   animEls.forEach(el => {
-    if (el.matches('.collage-item, .final-photo img, .venue-photo')) {
+    if (el.matches('.collage-item, .final-photo img, .venue-photo, .palette')) {
       el.classList.add('anim-scale');
     } else if (el.matches('.venue-info')) {
       el.classList.add('anim-fade-right');
@@ -1627,32 +1537,6 @@
     }, { threshold: 0.35, rootMargin: '0px 0px -10% 0px' });
     ioPalette.observe(palette);
   }
-
-  /* ===== модальное окно ===== */
-  const wishesModal = document.getElementById('wishesModal');
-  const openWishes  = document.getElementById('openWishesBtn');
-
-  function openModal() {
-    wishesModal.classList.add('open');
-    wishesModal.setAttribute('aria-hidden', 'false');
-    document.documentElement.style.overflow = 'hidden';
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closeModal() {
-    wishesModal.classList.remove('open');
-    wishesModal.setAttribute('aria-hidden', 'true');
-    document.documentElement.style.overflow = '';
-    document.body.style.overflow = '';
-  }
-
-  openWishes.addEventListener('click', openModal);
-  wishesModal.querySelectorAll('[data-close]').forEach(el => {
-    el.addEventListener('click', closeModal);
-  });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && wishesModal.classList.contains('open')) closeModal();
-  });
 
   /* ===== анкета ===== */
   const guestForm   = document.getElementById('guestForm');
