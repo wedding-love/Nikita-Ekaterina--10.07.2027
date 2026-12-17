@@ -85,35 +85,6 @@
     --line: rgba(17, 17, 17, .7);
   }
 
-  /* ============ АНИМАЦИИ ============ */
-  .anim-fade-up {
-    opacity: 0;
-    transform: translateY(50px);
-    transition: opacity 2.4s cubic-bezier(0.22, 0.61, 0.36, 1), transform 2.4s cubic-bezier(0.22, 0.61, 0.36, 1);
-  }
-  .anim-fade-up.visible { opacity: 1; transform: translateY(0); }
-
-  .anim-fade-left {
-    opacity: 0;
-    transform: translateX(-50px);
-    transition: opacity 2.4s cubic-bezier(0.22, 0.61, 0.36, 1), transform 2.4s cubic-bezier(0.22, 0.61, 0.36, 1);
-  }
-  .anim-fade-left.visible { opacity: 1; transform: translateX(0); }
-
-  .anim-fade-right {
-    opacity: 0;
-    transform: translateX(50px);
-    transition: opacity 2.4s cubic-bezier(0.22, 0.61, 0.36, 1), transform 2.4s cubic-bezier(0.22, 0.61, 0.36, 1);
-  }
-  .anim-fade-right.visible { opacity: 1; transform: translateX(0); }
-
-  .anim-scale {
-    opacity: 0;
-    transform: scale(0.92);
-    transition: opacity 2.4s cubic-bezier(0.22, 0.61, 0.36, 1), transform 2.4s cubic-bezier(0.22, 0.61, 0.36, 1);
-  }
-  .anim-scale.visible { opacity: 1; transform: scale(1); }
-
   .content {
     position: relative;
     z-index: 1;
@@ -124,7 +95,7 @@
   .hero {
     min-height: 100vh;
     min-height: 100dvh;
-    background: url('лебедь.png') center center / cover no-repeat;
+    background: url('роскошь.png') center center / cover no-repeat;
     background-color: #d6c4a8;
     display: flex;
     flex-direction: column;
@@ -458,10 +429,8 @@
     border-radius: 50%;
     border: 1px solid var(--black);
     background: #fff;
-    transform: translate(-50%, -50%) scale(0);
-    opacity: 0;
+    transform: translate(-50%, -50%);
     z-index: 2;
-    transition: opacity .7s ease, transform .9s cubic-bezier(.34, 1.4, .64, 1);
   }
 
   .event::after {
@@ -471,21 +440,8 @@
     width: 5px; height: 5px;
     border-radius: 50%;
     background: var(--black);
-    transform: translate(-50%, -50%) scale(0);
-    opacity: 0;
+    transform: translate(-50%, -50%);
     z-index: 3;
-    transition: opacity .6s ease, transform .8s cubic-bezier(.34, 1.4, .64, 1);
-  }
-
-  .event.visible::before {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
-  }
-
-  .event.visible::after {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
-    transition-delay: .25s;
   }
 
   .event-card {
@@ -496,17 +452,7 @@
     border: 1px solid var(--black);
     border-radius: 4px;
     background: #fff;
-    opacity: 0;
-    transition: opacity 2.2s cubic-bezier(0.22, 0.61, 0.36, 1), transform 2.2s cubic-bezier(0.22, 0.61, 0.36, 1), box-shadow .35s ease;
-  }
-
-  .event:nth-child(odd) .event-card  { transform: translateX(55px) scale(.92); }
-  .event:nth-child(even) .event-card { transform: translateX(-55px) scale(.92); }
-
-  .event.visible .event-card {
-    opacity: 1;
-    transform: translateX(0) scale(1);
-    transition-delay: .2s;
+    transition: box-shadow .35s ease;
   }
 
   .event-card:hover { box-shadow: 0 12px 26px rgba(0, 0, 0, .12); }
@@ -561,12 +507,6 @@
     .event:nth-child(even) .event-card {
       max-width: none;
       text-align: left;
-      transform: translateX(30px) scale(.92);
-    }
-
-    .event.visible .event-card {
-      opacity: 1;
-      transform: translateX(0) scale(1);
     }
   }
 
@@ -599,25 +539,7 @@
     background: var(--c);
     border-radius: 999px;
     flex: 0 0 auto;
-    opacity: 0;
-    transform: translateY(30px) scaleY(.7);
-    transform-origin: center center;
-    transition: opacity 2s cubic-bezier(0.22, 0.61, 0.36, 1), transform 2s cubic-bezier(0.22, 0.61, 0.36, 1);
   }
-
-  .palette.visible .palette-stripe {
-    opacity: 1;
-    transform: translateY(0) scaleY(1);
-  }
-
-  .palette.visible .palette-stripe:nth-child(1) { transition-delay: 0s;   }
-  .palette.visible .palette-stripe:nth-child(2) { transition-delay: .14s; }
-  .palette.visible .palette-stripe:nth-child(3) { transition-delay: .28s; }
-  .palette.visible .palette-stripe:nth-child(4) { transition-delay: .42s; }
-  .palette.visible .palette-stripe:nth-child(5) { transition-delay: .56s; }
-  .palette.visible .palette-stripe:nth-child(6) { transition-delay: .70s; }
-  .palette.visible .palette-stripe:nth-child(7) { transition-delay: .84s; }
-  .palette.visible .palette-stripe:nth-child(8) { transition-delay: .98s; }
 
   /* ============ БЛОК 6 — ПОЖЕЛАНИЯ ============ */
   .wishes-text {
@@ -628,38 +550,6 @@
     letter-spacing: .02em;
     color: var(--black);
     max-width: 700px;
-  }
-
-  .wishes-list {
-    display: flex;
-    flex-direction: column;
-    gap: clamp(22px, 2.8vw, 34px);
-    max-width: 700px;
-    width: 100%;
-  }
-
-  .wish-item {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .wish-title {
-    font-family: 'Montserrat', sans-serif;
-    font-weight: 500;
-    font-size: clamp(12px, 1.4vw, 13px);
-    letter-spacing: .18em;
-    text-transform: uppercase;
-    color: var(--black);
-  }
-
-  .wish-item p {
-    font-family: 'Montserrat', sans-serif;
-    font-weight: 300;
-    font-size: clamp(14px, 1.9vw, 17px);
-    line-height: 1.9;
-    letter-spacing: .02em;
-    color: var(--black);
   }
 
   /* ============ БЛОК 7 — АНКЕТА ГОСТЯ ============ */
@@ -956,7 +846,6 @@
     white-space: nowrap;
   }
 
-  /* На очень узких экранах карточки встают в столбик */
   @media (max-width: 380px) {
     .contacts-list {
       flex-direction: column;
@@ -1115,9 +1004,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     .intro, .intro-bg, .center, .envelope, .hint, .names, .date, .scroll-hint,
-    .anim-fade-up, .anim-fade-left, .anim-fade-right, .anim-scale,
-    .event, .event-card, .event::before, .event::after,
-    .palette-stripe, .map-btn, .submit-btn {
+    .map-btn, .submit-btn {
       transition-duration: .01ms !important;
       transition-delay: 0s !important;
       animation: none;
@@ -1264,25 +1151,6 @@
         А если захотите сделать нам приятное, будем рады конверту,
         цветам или бутылочке вина.
       </p>
-
-      <div class="wishes-list">
-        <div class="wish-item">
-          <span class="wish-title">Цветы</span>
-          <p>
-            Вместо традиционных букетов мы будем очень благодарны
-            за цветы в горшочках или небольшие композиции в горшках —
-            так они будут радовать нас дома гораздо дольше.
-          </p>
-        </div>
-
-        <div class="wish-item">
-          <span class="wish-title">Фотографии</span>
-          <p>
-            Пожалуйста, делитесь с нами вашими кадрами этого дня —
-            они станут частью нашей общей истории.
-          </p>
-        </div>
-      </div>
     </div>
 
     <!-- ===== БЛОК 7 — АНКЕТА ГОСТЯ ===== -->
@@ -1385,7 +1253,6 @@
           </span>
           <span class="contact-name">Екатерина</span>
           <span class="contact-tg">@porkatee</span>
-          <span class="contact-phone">+48 608 216 562</span>
         </a>
 
         <a class="contact-item"
@@ -1399,7 +1266,6 @@
           </span>
           <span class="contact-name">Никита</span>
           <span class="contact-tg">@MiKi_De7</span>
-          <span class="contact-phone">+375 29 8008 149</span>
         </a>
       </div>
     </div>
@@ -1457,86 +1323,6 @@
     const story = document.querySelector('.story');
     if (story) story.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
-
-  /* ===== универсальная анимация появления ===== */
-  const ANIM_SELECTORS = [
-    '.section-title',
-    '.invitation-text',
-    '.wedding-date',
-    '.collage-item',
-    '.venue-photo',
-    '.venue-info',
-    '.dresscode-text',
-    '.palette',
-    '.wishes-text',
-    '.wish-item',
-    '.form-group',
-    '.submit-btn',
-    '.contact-item',
-    '.final-title',
-    '.final-photo img'
-  ];
-
-  const animEls = document.querySelectorAll(ANIM_SELECTORS.join(','));
-
-  animEls.forEach(el => {
-    if (el.matches('.collage-item, .final-photo img, .venue-photo, .palette')) {
-      el.classList.add('anim-scale');
-    } else if (el.matches('.venue-info')) {
-      el.classList.add('anim-fade-right');
-    } else if (el.matches('.venue-photo')) {
-      el.classList.add('anim-fade-left');
-    } else {
-      el.classList.add('anim-fade-up');
-    }
-  });
-
-  const fadeObserver = new IntersectionObserver((entries) => {
-    let batchIndex = 0;
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const target = entry.target;
-        const delay = Math.min(batchIndex * 180, 1200);
-        batchIndex++;
-        setTimeout(() => target.classList.add('visible'), delay);
-        fadeObserver.unobserve(target);
-      }
-    });
-  }, {
-    threshold: 0.35,
-    rootMargin: '0px 0px -12% 0px'
-  });
-
-  animEls.forEach(el => fadeObserver.observe(el));
-
-  /* ===== события программы ===== */
-  const events = document.querySelectorAll('.event');
-  const ioEvents = new IntersectionObserver((entries) => {
-    let counter = 0;
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const delay = counter * 220;
-        counter++;
-        setTimeout(() => entry.target.classList.add('visible'), delay);
-        ioEvents.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.3, rootMargin: '0px 0px -10% 0px' });
-  events.forEach(el => ioEvents.observe(el));
-
-  /* ===== палитра ===== */
-  const palette = document.querySelector('.palette');
-  if (palette) {
-    const ioPalette = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          palette.classList.add('visible');
-          ioPalette.disconnect();
-        }
-      });
-    }, { threshold: 0.35, rootMargin: '0px 0px -10% 0px' });
-    ioPalette.observe(palette);
-  }
 
   /* ===== анкета ===== */
   const guestForm   = document.getElementById('guestForm');
