@@ -628,18 +628,45 @@
     max-width: 700px;
   }
 
-  /* ============ БЛОК 7 — АНКЕТА ГОСТЯ ============ */
-  .guest-form {
+  /* ============================================================
+     ЕДИНЫЙ ЗЕЛЁНЫЙ БЛОК (АНКЕТА + КОНТАКТЫ + ФИНАЛ)
+     ============================================================ */
+  .final-merged {
     background: linear-gradient(180deg, #727960 0%, #6b7257 55%, #5e644b 100%);
     display: flex;
     flex-direction: column;
     align-items: center;
+    padding: clamp(45px, 7vh, 85px) 0;
+    gap: clamp(50px, 7vw, 80px);
+    color: #ffffff;
+  }
+
+  .guest-form,
+  .contacts {
+    background: transparent;
+    padding: 0 6vw;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     text-align: center;
-    padding: clamp(45px, 7vh, 85px) 6vw;
     gap: clamp(24px, 3.5vw, 42px);
     color: #ffffff;
   }
 
+  .final {
+    background: transparent;
+    padding: 0 3vw;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: clamp(28px, 4vw, 48px);
+    color: #ffffff;
+  }
+
+  /* ============ АНКЕТА ГОСТЯ ============ */
   .guest-form .section-title { color: #ffffff; }
 
   .guest-form-intro {
@@ -656,7 +683,7 @@
     display: flex;
     flex-direction: column;
     gap: clamp(26px, 3.5vw, 38px);
-    width: min(92vw, 620px);
+    width: min(100%, 620px);
     text-align: left;
   }
 
@@ -818,18 +845,7 @@
 
   .form.hidden { display: none; }
 
-  /* ============ БЛОК 8 — КОНТАКТЫ ============ */
-  .contacts {
-    background: linear-gradient(180deg, #727960 0%, #6b7257 55%, #5e644b 100%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    padding: clamp(45px, 7vh, 85px) 6vw;
-    gap: clamp(24px, 3.5vw, 42px);
-    color: #ffffff;
-  }
-
+  /* ============ КОНТАКТЫ ============ */
   .contacts .section-title { color: #ffffff; }
 
   .contacts-intro {
@@ -848,7 +864,7 @@
     justify-content: center;
     align-items: stretch;
     gap: clamp(12px, 2vw, 22px);
-    width: min(94vw, 520px);
+    width: min(100%, 520px);
   }
 
   .contact-item {
@@ -925,23 +941,12 @@
   @media (max-width: 380px) {
     .contacts-list {
       flex-direction: column;
-      width: min(90vw, 340px);
+      width: min(100%, 340px);
     }
     .contact-item { flex: none; }
   }
 
-  /* ============ БЛОК 9 — ФИНАЛЬНЫЙ ============ */
-  .final {
-    background: linear-gradient(180deg, #727960 0%, #6b7257 55%, #5e644b 100%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    padding: clamp(45px, 7vh, 85px) 3vw;
-    gap: clamp(28px, 4vw, 48px);
-    color: #ffffff;
-  }
-
+  /* ============ ФИНАЛ ============ */
   .final-title {
     color: #ffffff;
     white-space: nowrap;
@@ -1231,131 +1236,139 @@
       </p>
     </div>
 
-    <!-- ===== БЛОК 7 — АНКЕТА ГОСТЯ ===== -->
-    <div class="guest-form">
-      <h2 class="title section-title">Анкета гостя</h2>
+    <!-- ============================================================
+         ЕДИНЫЙ ЗЕЛЁНЫЙ БЛОК — АНКЕТА + КОНТАКТЫ + ФИНАЛ
+         ============================================================ -->
+    <div class="final-merged">
 
-      <p class="guest-form-intro">
-        Пожалуйста, ответьте на несколько вопросов до 1 июня,
-        чтобы мы могли позаботиться о каждом госте и сделать
-        праздник по-настоящему комфортным для вас.
-      </p>
+      <!-- ===== АНКЕТА ГОСТЯ ===== -->
+      <div class="guest-form">
+        <h2 class="title section-title">Анкета гостя</h2>
 
-      <form class="guest-form-el form" id="guestForm" novalidate>
-        <div class="form-group">
-          <label class="form-label" for="guestName">Имя и фамилия гостя</label>
-          <input class="form-input" type="text" id="guestName" name="name" placeholder="Как вас зовут?" required>
-        </div>
+        <p class="guest-form-intro">
+          Пожалуйста, ответьте на несколько вопросов до 1 июня,
+          чтобы мы могли позаботиться о каждом госте и сделать
+          праздник по-настоящему комфортным для вас.
+        </p>
 
-        <div class="form-group">
-          <span class="form-label">Будете ли вы присутствовать на нашей свадьбе?</span>
-          <div class="option-list">
-            <label class="option">
-              <input type="radio" name="attend" value="yes" required>
-              <span class="option-indicator"></span>
-              <span class="option-text">Да</span>
-            </label>
-            <label class="option">
-              <input type="radio" name="attend" value="no">
-              <span class="option-indicator"></span>
-              <span class="option-text">К сожалению, нет</span>
-            </label>
+        <form class="guest-form-el form" id="guestForm" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="guestName">Имя и фамилия гостя</label>
+            <input class="form-input" type="text" id="guestName" name="name" placeholder="Как вас зовут?" required>
           </div>
-        </div>
 
-        <div class="form-group">
-          <span class="form-label">Будете ли вы с сопровождающим?</span>
-          <div class="option-list">
-            <label class="option">
-              <input type="radio" name="with" value="yes">
-              <span class="option-indicator"></span>
-              <span class="option-text">Да</span>
-            </label>
-            <label class="option">
-              <input type="radio" name="with" value="no">
-              <span class="option-indicator"></span>
-              <span class="option-text">Нет</span>
-            </label>
+          <div class="form-group">
+            <span class="form-label">Будете ли вы присутствовать на нашей свадьбе?</span>
+            <div class="option-list">
+              <label class="option">
+                <input type="radio" name="attend" value="yes" required>
+                <span class="option-indicator"></span>
+                <span class="option-text">Да</span>
+              </label>
+              <label class="option">
+                <input type="radio" name="attend" value="no">
+                <span class="option-indicator"></span>
+                <span class="option-text">К сожалению, нет</span>
+              </label>
+            </div>
           </div>
-        </div>
 
-        <div class="form-group" id="companionNameGroup" style="display:none;">
-          <label class="form-label" for="companionName">Имя сопровождающего</label>
-          <input class="form-input" type="text" id="companionName" name="companionName" placeholder="Введите имя">
-        </div>
-
-        <div class="form-group">
-          <span class="form-label">Будете ли вы с ребенком?</span>
-          <div class="option-list">
-            <label class="option">
-              <input type="radio" name="child" value="yes">
-              <span class="option-indicator"></span>
-              <span class="option-text">Да</span>
-            </label>
-            <label class="option">
-              <input type="radio" name="child" value="no">
-              <span class="option-indicator"></span>
-              <span class="option-text">Нет</span>
-            </label>
+          <div class="form-group">
+            <span class="form-label">Будете ли вы с сопровождающим?</span>
+            <div class="option-list">
+              <label class="option">
+                <input type="radio" name="with" value="yes">
+                <span class="option-indicator"></span>
+                <span class="option-text">Да</span>
+              </label>
+              <label class="option">
+                <input type="radio" name="with" value="no">
+                <span class="option-indicator"></span>
+                <span class="option-text">Нет</span>
+              </label>
+            </div>
           </div>
+
+          <div class="form-group" id="companionNameGroup" style="display:none;">
+            <label class="form-label" for="companionName">Имя сопровождающего</label>
+            <input class="form-input" type="text" id="companionName" name="companionName" placeholder="Введите имя">
+          </div>
+
+          <div class="form-group">
+            <span class="form-label">Будете ли вы с ребенком?</span>
+            <div class="option-list">
+              <label class="option">
+                <input type="radio" name="child" value="yes">
+                <span class="option-indicator"></span>
+                <span class="option-text">Да</span>
+              </label>
+              <label class="option">
+                <input type="radio" name="child" value="no">
+                <span class="option-indicator"></span>
+                <span class="option-text">Нет</span>
+              </label>
+            </div>
+          </div>
+
+          <button class="submit-btn" type="submit">Отправить</button>
+        </form>
+
+        <div class="form-success" id="formSuccess">
+          <span class="form-success-title">Спасибо!</span>
+          Ваша анкета отправлена. Мы очень рады,<br>
+          что вы будете с нами в этот день.
         </div>
-
-        <button class="submit-btn" type="submit">Отправить</button>
-      </form>
-
-      <div class="form-success" id="formSuccess">
-        <span class="form-success-title">Спасибо!</span>
-        Ваша анкета отправлена. Мы очень рады,<br>
-        что вы будете с нами в этот день.
       </div>
-    </div>
 
-    <!-- ===== БЛОК 8 — КОНТАКТЫ ===== -->
-    <div class="contacts">
-      <h2 class="title section-title">Контакты</h2>
+      <!-- ===== КОНТАКТЫ ===== -->
+      <div class="contacts">
+        <h2 class="title section-title">Контакты</h2>
 
-      <p class="contacts-intro">
-        Если у вас остались вопросы — напишите нам в Telegram
-        или позвоните, мы всегда рады помочь и ответить.
-      </p>
+        <p class="contacts-intro">
+          Если у вас остались вопросы — напишите нам в Telegram
+          или позвоните, мы всегда рады помочь и ответить.
+        </p>
 
-      <div class="contacts-list">
-        <a class="contact-item"
-           href="https://t.me/MiKi_De7"
-           target="_blank"
-           rel="noopener noreferrer">
-          <span class="contact-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
-              <path fill="currentColor" d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
-            </svg>
-          </span>
-          <span class="contact-name">Никита</span>
-          <span class="contact-tg">@MiKi_De7</span>
-        </a>
+        <div class="contacts-list">
+          <a class="contact-item"
+             href="https://t.me/MiKi_De7"
+             target="_blank"
+             rel="noopener noreferrer">
+            <span class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path fill="currentColor" d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
+              </svg>
+            </span>
+            <span class="contact-name">Никита</span>
+            <span class="contact-tg">@MiKi_De7</span>
+          </a>
 
-        <a class="contact-item"
-           href="https://t.me/porkatee"
-           target="_blank"
-           rel="noopener noreferrer">
-          <span class="contact-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
-              <path fill="currentColor" d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
-            </svg>
-          </span>
-          <span class="contact-name">Екатерина</span>
-          <span class="contact-tg">@porkatee</span>
-        </a>
+          <a class="contact-item"
+             href="https://t.me/porkatee"
+             target="_blank"
+             rel="noopener noreferrer">
+            <span class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path fill="currentColor" d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
+              </svg>
+            </span>
+            <span class="contact-name">Екатерина</span>
+            <span class="contact-tg">@porkatee</span>
+          </a>
+        </div>
       </div>
-    </div>
 
-    <!-- ===== БЛОК 9 — ФИНАЛЬНЫЙ ===== -->
-    <div class="final">
-      <h2 class="title final-title">Мы вас очень ждём!</h2>
+      <!-- ===== ФИНАЛ ===== -->
+      <div class="final">
+        <h2 class="title final-title">Мы вас очень ждём!</h2>
 
-      <div class="final-photo">
-        <img src="Изображение 106-Photoroom.png" alt="Финальное фото">
+        <div class="final-photo">
+          <img src="Изображение 106-Photoroom.png" alt="Финальное фото">
+        </div>
       </div>
+
     </div>
+    <!-- /final-merged -->
 
   </section>
 
