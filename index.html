@@ -5,7 +5,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Приглашение</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Bodoni+Moda:wght@400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<!-- ===== ПРЕВЬЮ ДЛЯ ССЫЛКИ (Open Graph / Telegram / WhatsApp / VK) ===== -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wedding-love.github.io/Nikita-Ekaterina--10.07.2027/">
+<meta property="og:title" content="Никита &amp; Екатерина — 10 июля 2027">
+<meta property="og:description" content="Приглашаем вас разделить с нами самый счастливый день нашей жизни — день нашей свадьбы. Будем счастливы видеть вас среди наших гостей!">
+<meta property="og:image" content="https://wedding-love.github.io/Nikita-Ekaterina--10.07.2027/1-12%20-%20Katerina%20Porkhach.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="1200">
+<meta property="og:image:alt" content="Никита и Екатерина">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Свадьба Никиты и Екатерины">
+
+<!-- ===== ПРЕВЬЮ ДЛЯ TWITTER / X ===== -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Никита &amp; Екатерина — 10 июля 2027">
+<meta name="twitter:description" content="Приглашаем вас разделить с нами самый счастливый день нашей жизни — день нашей свадьбы.">
+<meta name="twitter:image" content="https://wedding-love.github.io/Nikita-Ekaterina--10.07.2027/1-12%20-%20Katerina%20Porkhach.jpg">
+
+<!-- ===== ДОПОЛНИТЕЛЬНО ===== -->
+<meta name="description" content="Свадебное приглашение — Никита и Екатерина, 10 июля 2027 года.">
+<meta name="theme-color" content="#525834">
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Bodoni+Moda:wght@400;500&display=swap" rel="stylesheet">
 
 <style>
   /* ============ ШРИФТЫ ============ */
@@ -63,7 +85,7 @@
     --line: rgba(17, 17, 17, .7);
   }
 
-  /* ============ АНИМАЦИИ (медленные, дорогие) ============ */
+  /* ============ АНИМАЦИИ ============ */
   .anim-fade-up {
     opacity: 0;
     transform: translateY(50px);
@@ -102,7 +124,7 @@
   .hero {
     min-height: 100vh;
     min-height: 100dvh;
-    background: url('Изображение 103.jpeg') center center / cover no-repeat;
+    background: url('Лебединое сердце в изумрудной дымке.png') center center / cover no-repeat;
     background-color: #d6c4a8;
     display: flex;
     flex-direction: column;
@@ -129,13 +151,11 @@
     white-space: nowrap;
   }
 
-  /* Имена — появляются быстрее */
   .names {
     color: #fff;
     text-shadow:
       0 2px 18px rgba(0, 0, 0, .55),
       0 1px 4px rgba(0, 0, 0, .35);
-
     opacity: 0;
     transform: translateY(40px);
     transition: opacity 1.8s cubic-bezier(0.22, 0.61, 0.36, 1), transform 1.8s cubic-bezier(0.22, 0.61, 0.36, 1);
@@ -159,7 +179,6 @@
     text-transform: none;
   }
 
-  /* Дата — тоже быстрее */
   .date {
     color: #fff;
     text-shadow:
@@ -176,7 +195,6 @@
     transition-delay: 1.45s;
   }
 
-  /* Кнопка «Листайте вниз» */
   .scroll-hint {
     margin-top: auto;
     padding-top: 40px;
@@ -567,15 +585,15 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: clamp(12px, 2vw, 22px);
+    gap: clamp(8px, 1.4vw, 16px);
     padding: clamp(10px, 1.5vw, 20px) 0;
     width: 100%;
     flex-wrap: nowrap;
   }
 
   .palette-stripe {
-    width: clamp(38px, 6vw, 66px);
-    height: clamp(90px, 14vw, 160px);
+    width: clamp(22px, 3.6vw, 48px);
+    height: clamp(70px, 11vw, 140px);
     background: var(--c);
     border-radius: 999px;
     flex: 0 0 auto;
@@ -591,10 +609,13 @@
   }
 
   .palette.visible .palette-stripe:nth-child(1) { transition-delay: 0s;   }
-  .palette.visible .palette-stripe:nth-child(2) { transition-delay: .18s; }
-  .palette.visible .palette-stripe:nth-child(3) { transition-delay: .36s; }
-  .palette.visible .palette-stripe:nth-child(4) { transition-delay: .54s; }
-  .palette.visible .palette-stripe:nth-child(5) { transition-delay: .72s; }
+  .palette.visible .palette-stripe:nth-child(2) { transition-delay: .14s; }
+  .palette.visible .palette-stripe:nth-child(3) { transition-delay: .28s; }
+  .palette.visible .palette-stripe:nth-child(4) { transition-delay: .42s; }
+  .palette.visible .palette-stripe:nth-child(5) { transition-delay: .56s; }
+  .palette.visible .palette-stripe:nth-child(6) { transition-delay: .70s; }
+  .palette.visible .palette-stripe:nth-child(7) { transition-delay: .84s; }
+  .palette.visible .palette-stripe:nth-child(8) { transition-delay: .98s; }
 
   /* ============ БЛОК 6 — ПОЖЕЛАНИЯ ============ */
   .wishes-text {
@@ -748,8 +769,6 @@
     transition: border-color .3s ease, background .3s ease;
   }
 
-  .option-checkbox .option-indicator { border-radius: 3px; }
-
   .option input:checked ~ .option-indicator {
     border-color: #ffffff;
     background: #ffffff;
@@ -762,8 +781,6 @@
     border-radius: 50%;
     background: #111;
   }
-
-  .option-checkbox input:checked ~ .option-indicator::after { border-radius: 1px; }
 
   .option input:checked ~ .option-text { color: #ffffff; }
 
@@ -934,7 +951,6 @@
     color: #ffffff;
   }
 
-  /* «Мы вас очень ждём!» — в одну строку */
   .final-title {
     color: #ffffff;
     white-space: nowrap;
@@ -1062,11 +1078,7 @@
     margin-bottom: 8px;
   }
 
-  /* ============================================================
-     ЗАСТАВКА — НОВАЯ АНИМАЦИЯ: РАСКРЫТИЕ КРУГОМ (IRIS REVEAL)
-     заставка схлопывается в точку из центра через clip-path,
-     а конверт «улетает в камеру» и растворяется
-     ============================================================ */
+  /* ============ ЗАСТАВКА — IRIS REVEAL ============ */
   .intro {
     position: fixed;
     inset: 0;
@@ -1075,7 +1087,6 @@
     clip-path: circle(150% at 50% 50%);
     transition: clip-path 3.2s cubic-bezier(0.65, 0, 0.35, 1);
     will-change: clip-path;
-    /* fallback: если браузер не поддерживает clip-path transition */
     background: #000;
   }
 
@@ -1084,11 +1095,10 @@
     pointer-events: none;
   }
 
-  /* фон заставки — общий, с лёгким «наездом камеры» */
   .intro-bg {
     position: absolute;
     inset: 0;
-    background: url('Изображение 93.jpeg') center center / cover no-repeat;
+    background: url('Оливково-зелёная текстура штукатурки.png') center center / cover no-repeat;
     transition: transform 3.2s cubic-bezier(0.65, 0, 0.35, 1);
     will-change: transform;
   }
@@ -1097,7 +1107,6 @@
     transform: scale(1.18);
   }
 
-  /* центр: конверт + подпись */
   .center {
     position: absolute;
     inset: 0;
@@ -1166,11 +1175,13 @@
     font-size: clamp(10px, 1.4vw, 12px);
     letter-spacing: .3em;
     text-transform: uppercase;
-    color: var(--brown);
+    color: #ffffff;
     text-align: center;
     line-height: 1.6;
     max-width: 92vw;
-    text-shadow: 0 1px 0 rgba(255, 255, 255, .35);
+    text-shadow:
+      0 2px 12px rgba(0, 0, 0, .55),
+      0 1px 3px rgba(0, 0, 0, .35);
     animation: hintPulse 2.6s ease-in-out infinite;
     user-select: none;
   }
@@ -1199,8 +1210,8 @@
     <!-- ===== БЛОК 1 — ГЕРОЙ ===== -->
     <div class="hero">
       <div class="top">
-        <div class="names title">Александр <span class="amp">&amp;</span> Мария</div>
-        <div class="date title">12 · 09 · 2027</div>
+        <div class="names title">Никита <span class="amp">&amp;</span> Екатерина</div>
+        <div class="date title">10 · 07 · 2027</div>
       </div>
 
       <div class="scroll-hint">
@@ -1223,13 +1234,13 @@
         Будем счастливы видеть вас среди наших гостей.
       </p>
 
-      <p class="wedding-date">12 · 09 · 2027</p>
+      <p class="wedding-date">10 · 07 · 2027</p>
 
       <div class="collage">
-        <div class="collage-item"><img src="Изображение 100.jpeg" alt=""></div>
-        <div class="collage-item"><img src="Изображение 99.jpeg"  alt=""></div>
-        <div class="collage-item"><img src="Изображение 98.jpeg"  alt=""></div>
-        <div class="collage-item"><img src="Изображение 97.jpeg"  alt=""></div>
+        <div class="collage-item"><img src="1-12 - Katerina Porkhach.jpg" alt=""></div>
+        <div class="collage-item"><img src="1-32 - Katerina Porkhach.jpg" alt=""></div>
+        <div class="collage-item"><img src="1-161 - Katerina Porkhach.jpg" alt=""></div>
+        <div class="collage-item"><img src="1-165 - Katerina Porkhach.jpg" alt=""></div>
       </div>
     </div>
 
@@ -1239,17 +1250,17 @@
 
       <div class="venue-content">
         <div class="venue-photo">
-          <img src="2026-12-07 19.51.17-Photoroom.png" alt="Место проведения">
+          <img src="Свадебный дворец в золотой раме-Photoroom.png" alt="Место проведения">
         </div>
 
         <div class="venue-info">
           <p class="venue-address">
-            Загородный клуб «Белый сад»<br>
-            г. Москва, ул. Примерная, 1
+            Ресторан «Рыньковский Палац»<br>
+            Брестская область, Брестский район, РАД М-1, 8 км, 2
           </p>
 
           <a class="map-btn"
-             href="https://yandex.ru/maps/?text=Москва,+ул.+Примерная,+1"
+             href="https://yandex.com/maps/org/the_restaurant_rynkowski_palace/202066358193/?ll=23.674856%2C52.151763&z=17"
              target="_blank"
              rel="noopener noreferrer">
             Показать на карте
@@ -1272,29 +1283,22 @@
 
         <div class="event">
           <div class="event-card">
+            <div class="event-time">15:30</div>
+            <div class="event-title">Выездная регистрация</div>
+          </div>
+        </div>
+
+        <div class="event">
+          <div class="event-card">
             <div class="event-time">16:00</div>
-            <div class="event-title">Церемония</div>
-          </div>
-        </div>
-
-        <div class="event">
-          <div class="event-card">
-            <div class="event-time">17:30</div>
-            <div class="event-title">Банкет</div>
-          </div>
-        </div>
-
-        <div class="event">
-          <div class="event-card">
-            <div class="event-time">20:00</div>
-            <div class="event-title">Первый танец</div>
+            <div class="event-title">Начало свадебного торжества</div>
           </div>
         </div>
 
         <div class="event">
           <div class="event-card">
             <div class="event-time">23:00</div>
-            <div class="event-title">Фейерверк</div>
+            <div class="event-title">Завершение вечера</div>
           </div>
         </div>
       </div>
@@ -1305,18 +1309,22 @@
       <h2 class="title section-title">Дресс-код</h2>
 
       <p class="dresscode-text">
-        Мы будем очень признательны, если вы поддержите палитру нашего
-        торжества и выберете наряд в этих тёплых, природных оттенках.
-        Пусть этот день будет по-настоящему красивым и гармоничным
-        для всех нас. Спасибо, что будете рядом!
+        Элегантный праздничный стиль (cocktail attire).<br>
+        Цветовая палитра: оливковый, шалфейный, шоколадный, кофейный,
+        бежевый и кремовый.<br><br>
+        Будем рады, если вы поддержите концепцию нашей свадьбы
+        и выберете наряды в нежных природных оттенках.
       </p>
 
       <div class="palette">
-        <div class="palette-stripe" style="--c:#f2e8d5"></div>
-        <div class="palette-stripe" style="--c:#d6c4a8"></div>
-        <div class="palette-stripe" style="--c:#a67c52"></div>
-        <div class="palette-stripe" style="--c:#6b5b4a"></div>
-        <div class="palette-stripe" style="--c:#3f2a1b"></div>
+        <div class="palette-stripe" style="--c:#ab8677"></div>
+        <div class="palette-stripe" style="--c:#694632"></div>
+        <div class="palette-stripe" style="--c:#ede2d0"></div>
+        <div class="palette-stripe" style="--c:#daccb5"></div>
+        <div class="palette-stripe" style="--c:#ccd6b3"></div>
+        <div class="palette-stripe" style="--c:#b5c4a4"></div>
+        <div class="palette-stripe" style="--c:#8d8b55"></div>
+        <div class="palette-stripe" style="--c:#525834"></div>
       </div>
     </div>
 
@@ -1325,8 +1333,9 @@
       <h2 class="title section-title">Пожелания</h2>
 
       <p class="wishes-text">
-        Несколько тёплых слов о том, что сделает наш праздник
-        ещё более уютным и радостным для каждого из вас.
+        Самый главный подарок для нас — разделить этот день с вами.
+        А если захотите сделать нам приятное, будем рады конверту,
+        цветам или бутылочке вина.
       </p>
 
       <button class="show-btn" id="openWishesBtn" type="button">
@@ -1339,88 +1348,68 @@
       <h2 class="title section-title">Анкета гостя</h2>
 
       <p class="guest-form-intro">
-        Пожалуйста, ответьте на несколько вопросов, чтобы мы могли
-        позаботиться о каждом госте и сделать праздник по-настоящему
-        комфортным для вас.
+        Пожалуйста, ответьте на несколько вопросов до 1 июня,
+        чтобы мы могли позаботиться о каждом госте и сделать
+        праздник по-настоящему комфортным для вас.
       </p>
 
       <form class="guest-form-el form" id="guestForm" novalidate>
         <div class="form-group">
-          <label class="form-label" for="guestName">Имя и фамилия</label>
+          <label class="form-label" for="guestName">Имя и фамилия гостя</label>
           <input class="form-input" type="text" id="guestName" name="name" placeholder="Как вас зовут?" required>
         </div>
 
         <div class="form-group">
-          <span class="form-label">Придёте ли вы?</span>
+          <span class="form-label">Будете ли вы присутствовать на нашей свадьбе?</span>
           <div class="option-list">
             <label class="option">
               <input type="radio" name="attend" value="yes" required>
               <span class="option-indicator"></span>
-              <span class="option-text">Приду с радостью</span>
+              <span class="option-text">Да</span>
             </label>
             <label class="option">
               <input type="radio" name="attend" value="no">
               <span class="option-indicator"></span>
-              <span class="option-text">К сожалению, не смогу</span>
+              <span class="option-text">К сожалению, нет</span>
             </label>
           </div>
         </div>
 
         <div class="form-group">
-          <span class="form-label">С кем вы будете?</span>
+          <span class="form-label">Будете ли вы с сопровождающим?</span>
           <div class="option-list">
             <label class="option">
-              <input type="radio" name="with" value="alone">
+              <input type="radio" name="with" value="yes">
               <span class="option-indicator"></span>
-              <span class="option-text">Один / одна</span>
+              <span class="option-text">Да</span>
             </label>
             <label class="option">
-              <input type="radio" name="with" value="couple">
+              <input type="radio" name="with" value="no">
               <span class="option-indicator"></span>
-              <span class="option-text">С парой</span>
-            </label>
-            <label class="option">
-              <input type="radio" name="with" value="child">
-              <span class="option-indicator"></span>
-              <span class="option-text">С ребёнком</span>
+              <span class="option-text">Нет</span>
             </label>
           </div>
         </div>
 
+        <div class="form-group" id="companionNameGroup" style="display:none;">
+          <label class="form-label" for="companionName">Имя сопровождающего</label>
+          <input class="form-input" type="text" id="companionName" name="companionName" placeholder="Введите имя">
+        </div>
+
         <div class="form-group">
-          <span class="form-label">Предпочтения по напиткам</span>
+          <span class="form-label">Будете ли вы с ребенком?</span>
           <div class="option-list">
-            <label class="option option-checkbox">
-              <input type="checkbox" name="drinks" value="wine">
+            <label class="option">
+              <input type="radio" name="child" value="yes">
               <span class="option-indicator"></span>
-              <span class="option-text">Вино</span>
+              <span class="option-text">Да</span>
             </label>
-            <label class="option option-checkbox">
-              <input type="checkbox" name="drinks" value="champagne">
+            <label class="option">
+              <input type="radio" name="child" value="no">
               <span class="option-indicator"></span>
-              <span class="option-text">Шампанское</span>
-            </label>
-            <label class="option option-checkbox">
-              <input type="checkbox" name="drinks" value="whiskey">
-              <span class="option-indicator"></span>
-              <span class="option-text">Виски</span>
-            </label>
-            <label class="option option-checkbox">
-              <input type="checkbox" name="drinks" value="cognac">
-              <span class="option-indicator"></span>
-              <span class="option-text">Коньяк</span>
-            </label>
-            <label class="option option-checkbox">
-              <input type="checkbox" name="drinks" value="soft">
-              <span class="option-indicator"></span>
-              <span class="option-text">Безалкогольные</span>
+              <span class="option-text">Нет</span>
             </label>
           </div>
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="guestNotes">Аллергии и особые пожелания по еде</label>
-          <textarea class="form-textarea" id="guestNotes" name="notes" placeholder="Например: аллергия на орехи, вегетарианство…"></textarea>
         </div>
 
         <button class="submit-btn" type="submit">Отправить</button>
@@ -1438,13 +1427,13 @@
       <h2 class="title section-title">Контакты</h2>
 
       <p class="contacts-intro">
-        Если у вас остались вопросы — напишите нам в Telegram,
-        мы всегда рады помочь и ответить.
+        Если у вас остались вопросы — напишите нам в Telegram
+        или позвоните, мы всегда рады помочь и ответить.
       </p>
 
       <div class="contacts-list">
         <a class="contact-item"
-           href="https://t.me/alexander"
+           href="https://t.me/porkatee"
            target="_blank"
            rel="noopener noreferrer">
           <span class="contact-icon" aria-hidden="true">
@@ -1453,13 +1442,13 @@
             </svg>
           </span>
           <span class="contact-name">
-            Александр
-            <span class="contact-role">@alexander</span>
+            Екатерина
+            <span class="contact-role">@porkatee · +48 608 216 562</span>
           </span>
         </a>
 
         <a class="contact-item"
-           href="https://t.me/maria"
+           href="https://t.me/MiKi_De7"
            target="_blank"
            rel="noopener noreferrer">
           <span class="contact-icon" aria-hidden="true">
@@ -1468,14 +1457,14 @@
             </svg>
           </span>
           <span class="contact-name">
-            Мария
-            <span class="contact-role">@maria</span>
+            Никита
+            <span class="contact-role">@MiKi_De7 · +375 29 8008 149</span>
           </span>
         </a>
       </div>
     </div>
 
-    <!-- ===== БЛОК 9 — «Мы вас очень ждём!» в одну строку + фото ===== -->
+    <!-- ===== БЛОК 9 — ФИНАЛЬНЫЙ ===== -->
     <div class="final">
       <h2 class="title final-title">Мы вас очень ждём!</h2>
 
@@ -1495,10 +1484,10 @@
 
       <div class="modal-body">
         <p>
-          <strong>Дети на празднике</strong>
-          Мы будем счастливы видеть ваших детей на нашем торжестве.
-          Пожалуйста, заранее сообщите нам об их возрасте и количестве,
-          чтобы мы могли подготовить удобные места и маленькие сюрпризы.
+          <strong>Подарки</strong>
+          Самый главный подарок для нас — разделить этот день с вами.
+          А если захотите сделать нам приятное, будем рады конверту,
+          цветам или бутылочке вина.
         </p>
 
         <p>
@@ -1506,13 +1495,6 @@
           Вместо традиционных букетов мы будем очень благодарны
           за цветы в горшочках или небольшие композиции в горшках —
           так они будут радовать нас дома гораздо дольше.
-        </p>
-
-        <p>
-          <strong>Подарки</strong>
-          Самым ценным подарком для нас будет ваше присутствие.
-          Если же вы хотите порадовать нас чем-то ещё, будем благодарны
-          за вклад в нашу семейную мечту — свадебное путешествие.
         </p>
 
         <p>
@@ -1524,14 +1506,14 @@
     </div>
   </div>
 
-  <!-- ===== ЗАСТАВКА (новая анимация — iris reveal) ===== -->
+  <!-- ===== ЗАСТАВКА ===== -->
   <div class="intro" id="intro">
     <div class="intro-bg"></div>
 
     <div class="center">
       <div class="center-inner" id="centerInner">
         <div class="envelope-wrap">
-          <img class="envelope" src="конверт.png" alt="Конверт">
+          <img class="envelope" src="Роскошный конверт с золотой печатью.png" alt="Конверт">
           <button class="open-btn" id="openBtn" aria-label="Открыть приглашение"></button>
         </div>
         <p class="hint">Нажмите, чтобы открыть приглашение</p>
@@ -1555,7 +1537,6 @@
     window.scrollTo(0, 1);
     window.scrollTo(0, 0);
 
-    // убираем заставку после завершения iris-анимации (3.2s) + запас
     setTimeout(() => { intro.style.display = 'none'; }, 3600);
   }
 
@@ -1568,12 +1549,7 @@
     if (story) story.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
-  /* ===========================================================
-     УНИВЕРСАЛЬНАЯ АНИМАЦИЯ ВСЕХ ЭЛЕМЕНТОВ ЧЕРЕЗ JS
-     — только при полной видимости (threshold 0.35)
-     — медленный дорогой последовательный stagger (180 мс)
-     =========================================================== */
-
+  /* ===== универсальная анимация появления ===== */
   const ANIM_SELECTORS = [
     '.section-title',
     '.invitation-text',
@@ -1623,7 +1599,7 @@
 
   animEls.forEach(el => fadeObserver.observe(el));
 
-  /* ===== события программы — поочерёдная анимация ===== */
+  /* ===== события программы ===== */
   const events = document.querySelectorAll('.event');
   const ioEvents = new IntersectionObserver((entries) => {
     let counter = 0;
@@ -1681,6 +1657,23 @@
   /* ===== анкета ===== */
   const guestForm   = document.getElementById('guestForm');
   const formSuccess = document.getElementById('formSuccess');
+
+  /* условное поле «Имя сопровождающего» */
+  const withYes        = guestForm.querySelector('input[name="with"][value="yes"]');
+  const withNo         = guestForm.querySelector('input[name="with"][value="no"]');
+  const companionGroup = document.getElementById('companionNameGroup');
+  const companionInput = document.getElementById('companionName');
+
+  function toggleCompanion() {
+    if (withYes.checked) {
+      companionGroup.style.display = 'flex';
+    } else {
+      companionGroup.style.display = 'none';
+      companionInput.value = '';
+    }
+  }
+  withYes.addEventListener('change', toggleCompanion);
+  withNo.addEventListener('change', toggleCompanion);
 
   guestForm.addEventListener('submit', (e) => {
     e.preventDefault();
