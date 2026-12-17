@@ -630,7 +630,7 @@
 
   /* ============ БЛОК 7 — АНКЕТА ГОСТЯ ============ */
   .guest-form {
-    background: #111111;
+    background: linear-gradient(180deg, #727960 0%, #6b7257 55%, #5e644b 100%);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -648,7 +648,7 @@
     font-size: clamp(13px, 1.8vw, 16px);
     line-height: 1.9;
     letter-spacing: .02em;
-    color: rgba(255, 255, 255, .85);
+    color: rgba(255, 255, 255, .9);
     max-width: 640px;
   }
 
@@ -692,13 +692,13 @@
   }
 
   .form-input::placeholder,
-  .form-textarea::placeholder { color: rgba(255, 255, 255, .4); }
+  .form-textarea::placeholder { color: rgba(255, 255, 255, .5); }
 
   .form-input:focus,
   .form-textarea:focus {
     outline: none;
     border-color: #ffffff;
-    background: rgba(255, 255, 255, .04);
+    background: rgba(255, 255, 255, .08);
   }
 
   .form-textarea { resize: vertical; min-height: 100px; }
@@ -716,10 +716,10 @@
     align-items: center;
     gap: 12px;
     padding: 13px 20px;
-    border: 1px solid rgba(255, 255, 255, .35);
+    border: 1px solid rgba(255, 255, 255, .4);
     border-radius: 8px;
     cursor: pointer;
-    color: rgba(255, 255, 255, .85);
+    color: rgba(255, 255, 255, .9);
     font-family: 'Montserrat', sans-serif;
     font-weight: 300;
     font-size: clamp(13px, 1.7vw, 15px);
@@ -735,7 +735,7 @@
     width: 16px;
     height: 16px;
     border-radius: 50%;
-    border: 1.5px solid rgba(255, 255, 255, .65);
+    border: 1.5px solid rgba(255, 255, 255, .7);
     flex-shrink: 0;
     position: relative;
     transition: border-color .3s ease, background .3s ease;
@@ -751,14 +751,14 @@
     position: absolute;
     inset: 3px;
     border-radius: 50%;
-    background: #111;
+    background: #525834;
   }
 
   .option input:checked ~ .option-text { color: #ffffff; }
 
   .option:has(input:checked) {
     border-color: #ffffff;
-    background: rgba(255, 255, 255, .08);
+    background: rgba(255, 255, 255, .14);
   }
 
   .submit-btn {
@@ -786,16 +786,16 @@
   .submit-btn:focus-visible,
   .submit-btn:active {
     background: #ffffff;
-    color: #111111;
+    color: #525834;
     transform: translateY(-2px);
-    box-shadow: 0 12px 28px rgba(255, 255, 255, .15);
+    box-shadow: 0 12px 28px rgba(255, 255, 255, .2);
   }
 
   .form-success {
     display: none;
     text-align: center;
     padding: clamp(30px, 4vw, 48px) clamp(20px, 4vw, 40px);
-    border: 1px solid rgba(255, 255, 255, .3);
+    border: 1px solid rgba(255, 255, 255, .35);
     border-radius: 8px;
     color: #ffffff;
     font-family: 'Montserrat', sans-serif;
@@ -820,7 +820,7 @@
 
   /* ============ БЛОК 8 — КОНТАКТЫ ============ */
   .contacts {
-    background: #111111;
+    background: linear-gradient(180deg, #727960 0%, #6b7257 55%, #5e644b 100%);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -838,7 +838,7 @@
     font-size: clamp(13px, 1.8vw, 16px);
     line-height: 1.9;
     letter-spacing: .02em;
-    color: rgba(255, 255, 255, .85);
+    color: rgba(255, 255, 255, .9);
     max-width: 640px;
   }
 
@@ -860,7 +860,7 @@
     justify-content: center;
     gap: clamp(6px, 1vw, 10px);
     padding: clamp(18px, 2.4vw, 28px) clamp(10px, 1.4vw, 20px);
-    border: 1px solid rgba(255, 255, 255, .35);
+    border: 1px solid rgba(255, 255, 255, .4);
     border-radius: 14px;
     text-decoration: none;
     color: #ffffff;
@@ -875,7 +875,7 @@
   .contact-item:hover,
   .contact-item:focus-visible,
   .contact-item:active {
-    background: rgba(255, 255, 255, .08);
+    background: rgba(255, 255, 255, .14);
     border-color: #ffffff;
     transform: translateY(-3px);
   }
@@ -907,7 +907,7 @@
     font-family: 'Montserrat', sans-serif;
     font-weight: 400;
     font-size: clamp(11px, 1.3vw, 13px);
-    color: rgba(255, 255, 255, .85);
+    color: rgba(255, 255, 255, .9);
     letter-spacing: .03em;
     white-space: nowrap;
   }
@@ -917,7 +917,7 @@
     font-family: 'Montserrat', sans-serif;
     font-weight: 300;
     font-size: clamp(11px, 1.3vw, 13px);
-    color: rgba(255, 255, 255, .65);
+    color: rgba(255, 255, 255, .75);
     letter-spacing: .03em;
     white-space: nowrap;
   }
