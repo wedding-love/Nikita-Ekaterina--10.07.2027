@@ -27,6 +27,9 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Bodoni+Moda:wght@400;500&display=swap" rel="stylesheet">
 
+<!-- ===== STEP 2: Pageclip stylesheet ===== -->
+<link rel="stylesheet" href="https://s.pageclip.co/v1/pageclip.css" media="screen">
+
 <style>
   /* ============ ШРИФТЫ ============ */
   @font-face {
@@ -714,7 +717,6 @@
   }
 
   /* ============ БЛОК 5 — ДРЕСС-КОД ============ */
-  /* Абзацы как в блоке «Дорогие близкие» */
   .dresscode-texts {
     width: 100%;
     display: flex;
@@ -730,7 +732,7 @@
     line-height: 1.9;
     letter-spacing: .02em;
     color: var(--black);
-    width: 100%;          /* ← вернули width: 100% для одинаковой ширины абзацев */
+    width: 100%;
     max-width: 760px;
     margin: 0 auto;
     text-align: center;
@@ -983,6 +985,12 @@
     box-shadow: 0 12px 28px rgba(255, 255, 255, .2);
   }
 
+  .submit-btn:disabled {
+    cursor: default;
+    transform: none;
+    opacity: .7;
+  }
+
   .form-success {
     display: none;
     text-align: center;
@@ -1009,6 +1017,27 @@
   }
 
   .form.hidden { display: none; }
+
+  /* ============ СКРЫТИЕ АРТЕФАКТОВ PAGECLIP ============ */
+  .pageclip-overlay,
+  .pageclip-thankyou,
+  .pageclip-form--success,
+  .pageclip-form__success,
+  div[data-pageclip-target="thankyou"],
+  div[data-pageclip-target="overlay"] {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    position: static !important;
+  }
 
   /* ============ КОНТАКТЫ ============ */
   .contacts .section-title { color: #ffffff; }
@@ -1486,7 +1515,12 @@
           праздник по-настоящему комфортным для вас.
         </p>
 
-        <form class="guest-form-el form" id="guestForm" novalidate>
+        <!-- ===== STEP 3: Pageclip form с вашим endpoint ===== -->
+        <form action="https://send.pageclip.co/XCM38imGfuvaH6daYaoDmU8fMva6m61E/Answers"
+              class="guest-form-el form pageclip-form"
+              method="post"
+              id="guestForm">
+
           <div class="form-group">
             <label class="form-label" for="guestName">Имя и фамилия гостя</label>
             <input class="form-input" type="text" id="guestName" name="name" placeholder="Как вас зовут?" required>
@@ -1545,7 +1579,8 @@
             </div>
           </div>
 
-          <button class="submit-btn" type="submit">Отправить</button>
+          <!-- STEP 3: keep inner span for loading spinner -->
+          <button class="submit-btn pageclip-form__submit" type="submit"><span>Отправить</span></button>
         </form>
 
         <div class="form-success" id="formSuccess">
@@ -1627,6 +1662,9 @@
     <source src="the_great_gatsby_03 Young and Beautiful.mp3" type="audio/mpeg">
   </audio>
 
+  <!-- ===== STEP 1: Pageclip script перед </body> ===== -->
+  <script src="https://s.pageclip.co/v1/pageclip.js" charset="utf-8"></script>
+
 <script>
   /* ===== музыка ===== */
   const bgAudio = document.getElementById('bgAudio');
@@ -1680,7 +1718,7 @@
   });
 
   /* ============================================================
-     АНИМАЦИЯ ПОЯВЛЕНИЯ — ПОЛНОСТЬЮ КАК В ОРИГИНАЛЕ
+     АНИМАЦИЯ ПОЯВЛЕНИЯ — КАК В ОРИГИНАЛЕ
      ============================================================ */
   const ANIM_SELECTORS = [
     '.section-title',
@@ -1814,7 +1852,7 @@
   setInterval(updateCountdown, 1000);
 
   /* ============================================================
-     COVERFLOW-СЛАЙДЕР (стиль и логика из «История болезни: любовь»)
+     COVERFLOW-СЛАЙДЕР
      ============================================================ */
 
   const sliderViewport = document.getElementById("sliderViewport");
@@ -1925,10 +1963,14 @@
     initSlider();
   }
 
-  /* ===== анкета ===== */
+  /* ============================================================
+     АНКЕТА + PAGECLIP
+     ============================================================ */
+
   const guestForm   = document.getElementById('guestForm');
   const formSuccess = document.getElementById('formSuccess');
 
+  /* ---- переключатель поля «имя сопровождающего» ---- */
   const withYes        = guestForm.querySelector('input[name="with"][value="yes"]');
   const withNo         = guestForm.querySelector('input[name="with"][value="no"]');
   const companionGroup = document.getElementById('companionNameGroup');
@@ -1945,19 +1987,33 @@
   withYes.addEventListener('change', toggleCompanion);
   withNo.addEventListener('change', toggleCompanion);
 
-  guestForm.addEventListener('submit', (e) => {
-    e.preventDefault();
+  /* ---- показ кастомного «Спасибо!» ---- */
+  let successShown = false;
 
-    const name   = guestForm.querySelector('#guestName').value.trim();
-    const attend = guestForm.querySelector('input[name="attend"]:checked');
-
-    if (!name) { guestForm.querySelector('#guestName').focus(); return; }
-    if (!attend) return;
-
+  function showSuccess() {
+    if (successShown) return;
+    successShown = true;
     guestForm.classList.add('hidden');
     formSuccess.classList.add('visible');
     formSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  /* ---- 1) основной слушатель — событие Pageclip ---- */
+  guestForm.addEventListener('pageclip-form-submit', function(e) {
+    if (e.detail && e.detail.success) {
+      showSuccess();
+    }
   });
+
+  /* ---- 2) fallback — MutationObserver ---- */
+  const pcObserver = new MutationObserver(() => {
+    if (guestForm.classList.contains('pageclip-form--success') ||
+        guestForm.classList.contains('pageclip-form__success')) {
+      showSuccess();
+      pcObserver.disconnect();
+    }
+  });
+  pcObserver.observe(guestForm, { attributes: true, childList: true, subtree: true });
 </script>
 
 </body>
