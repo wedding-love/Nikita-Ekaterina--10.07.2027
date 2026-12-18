@@ -714,7 +714,6 @@
   }
 
   /* ============ БЛОК 5 — ДРЕСС-КОД ============ */
-  /* Текст занимает всю ширину секции (с отступами 6vw как в пожеланиях) */
   .dresscode-texts {
     width: 100%;
     display: flex;
@@ -731,6 +730,22 @@
     color: var(--black);
     width: 100%;
     text-align: center;
+  }
+
+  /* Первый абзац — ровно 3 строки, по центру, узкая колонка */
+  .dresscode-text--first {
+    max-width: 460px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .dresscode-text--first br {
+    display: inline;
+  }
+
+  @media (max-width: 520px) {
+    .dresscode-text--first { max-width: 100%; }
+    .dresscode-text--first br { display: none; }
   }
 
   .palette {
@@ -1365,9 +1380,11 @@
       <h2 class="title section-title">Дресс-код</h2>
 
       <div class="dresscode-texts">
-        <p class="dresscode-text">
-          Будем рады видеть вас в элегантных праздничных образах
-          (cocktail attire), гармонирующих с палитрой нашего торжества.
+        <!-- первый абзац — ровно 3 строки по центру -->
+        <p class="dresscode-text dresscode-text--first">
+          Будем рады видеть вас в элегантных<br>
+          праздничных образах (cocktail attire),<br>
+          гармонирующих с палитрой нашего торжества.
         </p>
 
         <p class="dresscode-text">
